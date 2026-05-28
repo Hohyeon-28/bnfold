@@ -4,9 +4,8 @@ ResNet-50 Inference Speed Comparison: Standard vs BN Folding
 비교 구조:
   [A] Standard              : Conv(cuDNN) + BN + ReLU           ← baseline
   [B] BN Fold - PyTorch     : Conv(cuDNN, folded) + ReLU        ← Python fold
-  [E] CUDA Tiled kernel     : hand-written conv + smem (folded) ← 교육용
-  [F] CUTLASS GEMM          : 1×1 conv → GEMM + bias+ReLU epilogue (K≠1→cuDNN fallback)
-
+  [E] CUDA Tiled kernel     : hand-written conv + smem (folded) ← 프로토타입
+  [F] CUTLASS GEMM          : 1×1 conv → GEMM + bias+ReLU epilogue 
 핵심: A vs B → 동일 cuDNN conv에서 BN 레이어만 빠짐 → 순수 BN overhead 측정
       E → hand-written tiled CUDA conv 성능 확인
       F → K=1 conv를 Tensor Core GEMM으로 대체 + epilogue 퓨전
